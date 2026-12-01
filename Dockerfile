@@ -1,6 +1,6 @@
 FROM python:3.14.3-slim
 
-ENV UV_VERSION=0.13.0
+ENV UV_VERSION=0.13.10
 
 WORKDIR /app
 
