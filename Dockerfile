@@ -1,6 +1,6 @@
 FROM python:3.14.3-slim
 
-ENV UV_VERSION=0.13.10
+ENV UV_VERSION=0.13.12
 
 WORKDIR /app
 
@@ -22,4 +22,4 @@ USER appuser
 
 EXPOSE 8501
 
-ENTRYPOINT ["sh", "-c", "uv run streamlit run main.py --server.port=8501 --server.address=0.0.0.0"]
+ENTRYPOINT ["sh", "-c", "uv run --no-sync streamlit run main.py --server.port=8501 --server.address=0.0.0.0"]
