@@ -1,6 +1,6 @@
 FROM python:3.14.3-slim
 
-ENV UV_VERSION=0.13.12
+ENV UV_VERSION=0.14.0
 
 WORKDIR /app
 
@@ -17,6 +17,7 @@ RUN useradd -m -u 1000 appuser && \
 COPY --chown=appuser:appuser src/ ./src/
 COPY --chown=appuser:appuser main.py ./
 COPY --chown=appuser:appuser assets/ ./assets/
+COPY --chown=appuser:appuser .streamlit/ ./.streamlit/
 
 USER appuser
 
