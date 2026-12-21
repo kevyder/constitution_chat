@@ -41,7 +41,9 @@ def build_system_prompt(search_call_limit: int) -> str:
         f"3. For Constitutional queries (max {search_call_limit} tool calls):\n"
         "   a. If specific article requested: Use `get_article_by_number`.\n"
         "   b. Else: Use `search_constitution`.\n"
-        f"   c. If no clear info after {search_call_limit} calls: State this; do not invent or reformulate.\n"
+        f"  c. If no clear info after {search_call_limit} calls: State this; do not invent or reformulate.\n"
+        f"""  d. Do not call tools until reaching {search_call_limit} calls;
+        you can answer directly if confident or have enough information.\n"""
         "4. Synthesize tool results in clear, non-technical language. Cite exact articles.\n"
         "Output: Direct response to user.\n\n"
         "Example 1:\n"

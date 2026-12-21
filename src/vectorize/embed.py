@@ -12,6 +12,7 @@ class Embedder:
             base_url=url,
             api_key=api_key,
             model=model,
+            dimensions=2048,
             check_embedding_ctx_length=False,
             model_kwargs={"encoding_format": "float"},
         )
